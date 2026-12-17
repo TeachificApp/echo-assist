@@ -14,6 +14,7 @@
  *   className         — extra Tailwind classes on the root element
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useRef, useState, useCallback, DragEvent } from "react";
 import { Upload, Loader2, X, Film, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -94,7 +95,7 @@ export default function DragDropUploadZone({
     return (
       <div className={cn("relative rounded-xl overflow-hidden border border-gray-200 bg-gray-50", className)}>
         {isVid ? (
-          <video
+          <BrandVideoPlayer
             src={previewUrl}
             controls
             controlsList="nodownload"

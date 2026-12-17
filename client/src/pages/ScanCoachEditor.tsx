@@ -9,6 +9,7 @@
     • Save changes — persisted to DB and reflected live in the ScanCoach pages
   Access: platform_admin or owner role only.
 */
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import React, { useState, useRef, useCallback } from "react";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
@@ -611,7 +612,7 @@ function ImageUploadZone({
       {currentUrl && (
         <div className="relative rounded-lg overflow-hidden bg-gray-950 border border-gray-200" style={{ minHeight: 120 }}>
           {/\.(mp4|webm|ogv|mov)$/i.test(currentUrl) ? (
-            <video
+            <BrandVideoPlayer
               src={currentUrl}
               controls
               loop

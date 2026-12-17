@@ -5,6 +5,7 @@
  * teaching points, diagnosis, and submitter info.
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useMemo, useEffect } from "react";
 import { useParams, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -264,7 +265,7 @@ export default function CaseDetail() {
                         </a>
                       </div>
                     ) : (
-                    <video
+                    <BrandVideoPlayer
                       src={currentMedia.url}
                       controls
                       loop

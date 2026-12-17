@@ -8,6 +8,7 @@
  *   4. Leaderboard      — ranked leaderboard with period filter and current user rank
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useMemo, useEffect } from "react";
 import { isVideoUrl } from "@/lib/utils";
 import { trpc } from "@/lib/trpc";
@@ -404,7 +405,7 @@ function SubmitQuestionTab({ isAuthenticated }: { isAuthenticated: boolean }) {
               {mediaType === "image" ? (
                 <img src={mediaUrl} alt="Uploaded" className="w-full max-h-64 object-contain" />
               ) : (
-                <video src={mediaUrl} controls className="w-full max-h-64" />
+                <BrandVideoPlayer src={mediaUrl} controls className="w-full max-h-64" />
               )}
               <button
                 type="button"
@@ -1853,7 +1854,7 @@ export default function QuickFire() {
                     <CardContent className="space-y-2 pb-3">
                       {currentQ.imageUrl && (
                         isVideoUrl(currentQ.imageUrl) ? (
-                          <video
+                          <BrandVideoPlayer
                             src={currentQ.imageUrl}
                             controls
                             loop
@@ -1870,7 +1871,7 @@ export default function QuickFire() {
                         )
                       )}
                       {(currentQ as any).videoUrl && (
-                        <video
+                        <BrandVideoPlayer
                           src={(currentQ as any).videoUrl}
                           controls
                           loop
@@ -2538,7 +2539,7 @@ export default function QuickFire() {
                         <CardContent className="space-y-2 pb-3">
                           {archiveCurrentQ.imageUrl && (
                             isVideoUrl(archiveCurrentQ.imageUrl) ? (
-                              <video
+                              <BrandVideoPlayer
                                 src={archiveCurrentQ.imageUrl}
                                 controls
                                 loop
@@ -2551,7 +2552,7 @@ export default function QuickFire() {
                             )
                           )}
                           {(archiveCurrentQ as any).videoUrl && (
-                            <video
+                            <BrandVideoPlayer
                               src={(archiveCurrentQ as any).videoUrl}
                               controls
                               loop
