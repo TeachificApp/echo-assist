@@ -10,6 +10,7 @@
  *   - Premium user: full access to all videos, all category filters
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { usePremium } from "@/hooks/usePremium";
@@ -523,7 +524,7 @@ export default function SoundBytesPage() {
                   );
                 }
                 return (
-                  <video
+                  <BrandVideoPlayer wrapperClassName="h-full w-full"
                     src={selected.videoUrl}
                     controls
                     className="w-full h-full"
@@ -617,7 +618,7 @@ export default function SoundBytesPage() {
                       );
                     }
                     return (
-                      <video
+                      <BrandVideoPlayer wrapperClassName="h-full w-full"
                         src={selected.videoUrl}
                         controls
                         className="w-full h-full"

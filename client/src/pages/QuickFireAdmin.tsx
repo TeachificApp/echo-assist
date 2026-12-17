@@ -7,6 +7,7 @@
  *  - Generate the daily set for today (or a specific date)
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import React, { useState, useCallback } from "react";
 import {
   DndContext,
@@ -2206,7 +2207,7 @@ export default function QuickFireAdmin() {
                             <img src={q.imageUrl} alt="Submitted media" className="w-full max-h-64 object-contain rounded-lg border border-gray-200" />
                           )}
                           {q.videoUrl && (
-                            <video src={q.videoUrl} controls className="w-full max-h-64 rounded-lg border border-gray-200" />
+                            <BrandVideoPlayer src={q.videoUrl} controls className="w-full max-h-64 rounded-lg border border-gray-200" />
                           )}
                         </div>
                       )}
